@@ -1,0 +1,1646 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MONGOLZ SHOP — CS2 Багийн Мерч</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        font-family: "Inter", sans-serif;
+      }
+      body {
+        background: #050505;
+        color: #fff;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .anim {
+        animation: fadeInUp 0.6s ease-out forwards;
+        opacity: 0;
+      }
+      .d1 {
+        animation-delay: 0.1s;
+      }
+      .d2 {
+        animation-delay: 0.2s;
+      }
+      .d3 {
+        animation-delay: 0.3s;
+      }
+      .d4 {
+        animation-delay: 0.4s;
+      }
+      .d5 {
+        animation-delay: 0.5s;
+      }
+      .d6 {
+        animation-delay: 0.6s;
+      }
+      .d7 {
+        animation-delay: 0.7s;
+      }
+      .d8 {
+        animation-delay: 0.8s;
+      }
+
+      @keyframes scroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+      .marquee {
+        animation: scroll 25s linear infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+      .float {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes glitch1 {
+        0%,
+        100% {
+          clip-path: inset(0 0 90% 0);
+          transform: translate(0);
+        }
+        20% {
+          clip-path: inset(30% 0 50% 0);
+          transform: translate(-3px, 2px);
+        }
+        40% {
+          clip-path: inset(60% 0 10% 0);
+          transform: translate(3px, -1px);
+        }
+        60% {
+          clip-path: inset(10% 0 70% 0);
+          transform: translate(-2px, 3px);
+        }
+      }
+      @keyframes glitch2 {
+        0%,
+        100% {
+          clip-path: inset(90% 0 0 0);
+          transform: translate(0);
+        }
+        20% {
+          clip-path: inset(50% 0 30% 0);
+          transform: translate(3px, -2px);
+        }
+        40% {
+          clip-path: inset(10% 0 60% 0);
+          transform: translate(-3px, 1px);
+        }
+        60% {
+          clip-path: inset(70% 0 10% 0);
+          transform: translate(2px, -3px);
+        }
+      }
+
+      .glitch-text {
+        position: relative;
+      }
+      .glitch-text::before,
+      .glitch-text::after {
+        content: attr(data-text);
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .glitch-text::before {
+        color: #3b82f6;
+        animation: glitch1 3s infinite linear;
+        z-index: -1;
+      }
+      .glitch-text::after {
+        color: #ef4444;
+        animation: glitch2 3s infinite linear;
+        z-index: -1;
+      }
+
+      @keyframes pulse-glow {
+        0%,
+        100% {
+          box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+        50% {
+          box-shadow: 0 0 40px rgba(59, 130, 246, 0.6);
+        }
+      }
+      .pulse-glow {
+        animation: pulse-glow 2s ease-in-out infinite;
+      }
+
+      .hero-bg {
+        background: linear-gradient(
+          to right,
+          #050505,
+          rgba(5, 5, 5, 0.8),
+          rgba(5, 5, 5, 0.2)
+        );
+      }
+      .hero-bottom {
+        background: linear-gradient(to top, #050505, transparent, transparent);
+      }
+
+      .card-h {
+        transition: all 0.3s ease;
+      }
+      .card-h:hover {
+        border-color: rgba(59, 130, 246, 0.3);
+        background: rgba(23, 23, 23, 0.8);
+        transform: translateY(-6px);
+      }
+
+      .pimg {
+        transition: transform 0.5s ease;
+      }
+      .pcard:hover .pimg {
+        transform: scale(1.08);
+      }
+
+      .btn-blue {
+        background: #2563eb;
+        transition: all 0.2s ease;
+      }
+      .btn-blue:hover {
+        background: #3b82f6;
+        box-shadow: 0 0 30px rgba(59, 130, 246, 0.4);
+        transform: translateY(-1px);
+      }
+
+      .btn-white {
+        transition: all 0.2s ease;
+      }
+      .btn-white:hover {
+        box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+        transform: translateY(-1px);
+      }
+
+      .nav-l {
+        transition: color 0.15s ease;
+      }
+      .nav-l:hover {
+        color: #fff;
+      }
+
+      .fbtn {
+        transition: all 0.2s ease;
+      }
+      .fbtn.active {
+        background: #2563eb;
+        color: #fff;
+        border-color: #2563eb;
+      }
+
+      .toast {
+        transform: translateX(120%);
+        transition: transform 0.4s ease;
+      }
+      .toast.show {
+        transform: translateX(0);
+      }
+
+      .modal-o {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+      }
+      .modal-o.act {
+        opacity: 1;
+        pointer-events: all;
+      }
+      .modal-c {
+        transform: scale(0.95) translateY(10px);
+        transition: transform 0.3s ease;
+      }
+      .modal-o.act .modal-c {
+        transform: scale(1) translateY(0);
+      }
+
+      .sz-btn {
+        transition: all 0.15s ease;
+      }
+      .sz-btn.sel {
+        background: #2563eb;
+        color: #fff;
+        border-color: #2563eb;
+      }
+
+      .wish-btn.liked svg {
+        fill: #ef4444;
+        color: #ef4444;
+      }
+
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0a0a0a;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #333;
+        border-radius: 3px;
+      }
+
+      .stat-card {
+        border: 1px solid rgba(59, 130, 246, 0.15);
+      }
+      .stat-card:hover {
+        border-color: rgba(59, 130, 246, 0.3);
+      }
+
+      .player-tag {
+        background: linear-gradient(
+          135deg,
+          rgba(59, 130, 246, 0.15),
+          rgba(239, 68, 68, 0.1)
+        );
+        border: 1px solid rgba(59, 130, 246, 0.2);
+      }
+
+      @keyframes borderPulse {
+        0%,
+        100% {
+          border-color: rgba(59, 130, 246, 0.2);
+        }
+        50% {
+          border-color: rgba(59, 130, 246, 0.5);
+        }
+      }
+      .border-pulse {
+        animation: borderPulse 3s ease-in-out infinite;
+      }
+    </style>
+  </head>
+  <body class="overflow-x-hidden">
+    <!-- Toast -->
+    <div
+      id="toast"
+      class="toast fixed top-20 right-4 z-[100] bg-neutral-900 border border-blue-500/20 rounded-2xl p-4 flex items-center gap-3 shadow-lg shadow-blue-500/10"
+    >
+      <div
+        class="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center"
+      >
+        <i data-lucide="check" class="w-4 h-4 text-blue-400"></i>
+      </div>
+      <span id="toast-msg" class="text-sm text-neutral-300"
+        >Сагсанд нэмэгдлээ</span
+      >
+    </div>
+
+    <!-- Cart Modal -->
+    <div
+      id="cart-m"
+      class="modal-o fixed inset-0 z-[90] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+    >
+      <div
+        class="modal-c bg-neutral-900 border border-white/10 rounded-3xl w-full max-w-lg max-h-[80vh] overflow-hidden"
+      >
+        <div
+          class="flex items-center justify-between p-6 border-b border-white/10"
+        >
+          <h3 class="text-lg font-semibold flex items-center gap-2">
+            <i data-lucide="shopping-bag" class="w-5 h-5 text-blue-400"></i>
+            Таны сагс
+          </h3>
+          <button
+            onclick="togCart()"
+            class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors"
+          >
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div id="cart-items" class="p-6 space-y-3 overflow-y-auto max-h-[50vh]">
+          <div class="text-center py-10 text-neutral-500">
+            <i
+              data-lucide="shopping-bag"
+              class="w-14 h-14 mx-auto mb-3 opacity-20"
+            ></i>
+            <p class="text-sm">Сагс хоосон байна</p>
+            <p class="text-xs text-neutral-600 mt-1">Мерч хайж үзээрэй!</p>
+          </div>
+        </div>
+        <div id="cart-foot" class="p-6 border-t border-white/10 hidden">
+          <div class="flex justify-between mb-2">
+            <span class="text-neutral-400 text-sm">Дэд дүн:</span>
+            <span id="cart-sub" class="text-sm">0₮</span>
+          </div>
+          <div class="flex justify-between mb-4">
+            <span class="text-neutral-400 text-sm">Хүргэлт:</span>
+            <span class="text-sm text-green-400">Үнэгүй</span>
+          </div>
+          <div class="flex justify-between mb-5 pt-3 border-t border-white/5">
+            <span class="font-medium">Нийт:</span>
+            <span id="cart-tot" class="text-lg font-semibold text-blue-400"
+              >0₮</span
+            >
+          </div>
+          <button
+            class="w-full btn-blue text-white py-3.5 rounded-full font-medium text-sm flex items-center justify-center gap-2"
+          >
+            <i data-lucide="credit-card" class="w-4 h-4"></i>
+            Төлбөр төлөх
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div
+      id="prod-m"
+      class="modal-o fixed inset-0 z-[80] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+    >
+      <div
+        class="modal-c bg-neutral-900 border border-white/10 rounded-3xl w-full max-w-3xl max-h-[90vh] overflow-y-auto"
+      >
+        <div class="md:flex">
+          <div class="md:w-1/2 relative">
+            <img
+              id="m-img"
+              src=""
+              alt=""
+              class="w-full h-72 md:h-full object-cover rounded-t-3xl md:rounded-l-3xl md:rounded-tr-none"
+            />
+            <button
+              onclick="togProd()"
+              class="absolute top-4 right-4 md:hidden w-9 h-9 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center"
+            >
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="md:w-1/2 p-6 md:p-8 relative">
+            <button
+              onclick="togProd()"
+              class="hidden md:flex absolute top-6 right-6 w-8 h-8 rounded-full bg-white/5 items-center justify-center hover:bg-white/10 transition-colors"
+            >
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <span
+              id="m-badge"
+              class="inline-block text-[10px] font-mono tracking-widest uppercase text-blue-400 mb-2"
+            ></span>
+            <h2
+              id="m-title"
+              class="text-2xl font-semibold tracking-tight mb-1"
+            ></h2>
+            <p id="m-sub" class="text-xs text-neutral-500 mb-4"></p>
+            <p id="m-price" class="text-2xl font-bold text-blue-400 mb-4"></p>
+            <p
+              id="m-desc"
+              class="text-sm text-neutral-400 leading-relaxed mb-6"
+            ></p>
+            <div class="mb-6">
+              <span class="text-sm text-neutral-400 mb-3 block">Хэмжээ:</span>
+              <div id="m-sizes" class="flex gap-2 flex-wrap"></div>
+            </div>
+            <div class="flex gap-3 mb-6">
+              <button
+                onclick="addFromModal()"
+                class="flex-1 btn-blue text-white py-3.5 rounded-full font-medium text-sm flex items-center justify-center gap-2"
+              >
+                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                Сагсанд нэмэх
+              </button>
+              <button
+                id="m-wish"
+                onclick="wishModal()"
+                class="wish-btn w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:border-red-500/30 transition-all"
+              >
+                <i data-lucide="heart" class="w-5 h-5"></i>
+              </button>
+            </div>
+            <div class="space-y-2.5 pt-5 border-t border-white/5">
+              <div class="flex items-center gap-3 text-xs text-neutral-500">
+                <i data-lucide="truck" class="w-4 h-4 text-blue-400/60"></i>
+                <span>УБ-д 1-2 хоног, аймагт 3-5 хоног</span>
+              </div>
+              <div class="flex items-center gap-3 text-xs text-neutral-500">
+                <i
+                  data-lucide="refresh-ccw"
+                  class="w-4 h-4 text-blue-400/60"
+                ></i>
+                <span>7 хоногт буцаах боломжтой</span>
+              </div>
+              <div class="flex items-center gap-3 text-xs text-neutral-500">
+                <i
+                  data-lucide="shield-check"
+                  class="w-4 h-4 text-blue-400/60"
+                ></i>
+                <span>QR-pay, QPay, SocialPay төлбөр</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div
+      id="mob-menu"
+      class="fixed inset-0 z-[70] bg-[#050505] transform translate-x-full transition-transform duration-300"
+    >
+      <div
+        class="flex items-center justify-between p-6 border-b border-white/5"
+      >
+        <span class="text-lg font-bold flex items-center gap-2">
+          <span class="text-blue-400">◆</span> MONGOLZ SHOP
+        </span>
+        <button
+          onclick="togMob()"
+          class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <nav class="p-6 space-y-1">
+        <a
+          href="#shop"
+          onclick="togMob()"
+          class="block py-3 px-4 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-all"
+          >Мерч</a
+        >
+        <a
+          href="#players"
+          onclick="togMob()"
+          class="block py-3 px-4 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-all"
+          >Тоглогчид</a
+        >
+        <a
+          href="#about"
+          onclick="togMob()"
+          class="block py-3 px-4 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-all"
+          >Багийн тухай</a
+        >
+        <a
+          href="#reviews"
+          onclick="togMob()"
+          class="block py-3 px-4 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-all"
+          >Сэтгэгдэл</a
+        >
+        <a
+          href="#contact"
+          onclick="togMob()"
+          class="block py-3 px-4 rounded-xl text-neutral-400 hover:text-white hover:bg-white/5 transition-all"
+          >Холбогдох</a
+        >
+      </nav>
+    </div>
+
+    <!-- Navbar -->
+    <nav
+      class="fixed top-0 left-0 right-0 z-50 bg-[#050505]/80 backdrop-blur-xl border-b border-white/5"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between"
+      >
+        <a href="#" class="flex items-center gap-2 font-bold tracking-tight">
+          <span class="text-blue-400">◆</span>
+          <span>MONGOLZ</span>
+          <span class="text-xs text-neutral-500 font-normal ml-1">SHOP</span>
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#shop" class="nav-l text-sm text-neutral-400">Мерч</a>
+          <a href="#players" class="nav-l text-sm text-neutral-400"
+            >Тоглогчид</a
+          >
+          <a href="#about" class="nav-l text-sm text-neutral-400"
+            >Багийн тухай</a
+          >
+          <a href="#reviews" class="nav-l text-sm text-neutral-400"
+            >Сэтгэгдэл</a
+          >
+          <a href="#contact" class="nav-l text-sm text-neutral-400"
+            >Холбогдох</a
+          >
+        </div>
+        <div class="flex items-center gap-3">
+          <button
+            onclick="togCart()"
+            class="relative w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-blue-500/10 transition-colors"
+          >
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span
+              id="cart-cnt"
+              class="absolute -top-1 -right-1 w-5 h-5 bg-blue-600 text-white text-[10px] font-bold rounded-full items-center justify-center hidden"
+              >0</span
+            >
+          </button>
+          <button
+            onclick="togMob()"
+            class="md:hidden w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors"
+          >
+            <i data-lucide="menu" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section
+      class="relative min-h-screen flex items-center pt-16 overflow-hidden"
+    >
+      <div class="absolute inset-0">
+        <img
+          src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxMSEhUTExMWFhUXGBgaGRgXGBcYGBoYGBgYFhkdGhoYHSggGBolHRcXITEhJSkrLi4uGCAzODMtNygtLisBCgoKDg0OGhAQGi0lHx0tLS0vLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tKy0tLS0tLS0tLS0tLS0tLS0tLS0tLf/AABEIAKgBKwMBIgACEQEDEQH/xAAcAAABBQEBAQAAAAAAAAAAAAAGAAMEBQcCAQj/xABFEAACAQIEBAQEAwYDBgQHAAABAhEAAwQSITEFBkFREyJhcQcygZFCobEUUsHR4fAjYnIWM5KisvEVU4LSJDRDY7PC4v/EABkBAAMBAQEAAAAAAAAAAAAAAAABAwIEBf/EACQRAAICAgICAwADAQAAAAAAAAABAhEDIRIxE0EEIlEyYbEU/9oADAMBAAIRAxEAPwA+qZw7c/SodS+HN5iO4oAn0qVKgBUqVKgBUqVKgBUqVKgBUqVeTQB7SIpUqAIl7BA7afpUJ0I0IirivHQEQRNAFQjkGRVjhsSG0Oh/WomIwxXXp+lU9/j+FQw2ItA9s4n8qACquXcASarMBxdLiyjrcHdSD94ri/fk+YgfWKAHr+KLaDQUxXqITtrVhh8MF1Op/KgCLZwhbfQVOtWQuw/nTlKgBUqVeZh3FAHtKvAa9oAVKlSoAVKlSoAVKlSoAVcXvlPsa7pvEHyn2oAqaVIUqAFXqmDNeUqALXD38w9ete3MQimCwB7SJ+25oX5l4scJhrt9fmUae5IUfrWD8S4rcuE3LjszsZliTvrpOw9KBpG9c0c+YbBruLtyY8NWAI0mWJBgR6dag8O+KGBuAeIWtn/S7L98oP5R61gd52JzFm16nWpVlwQNW9J7/fSgdH03wfjWHxSlsPeS4BvlOo913H1qfXytheIm1cV0Z0dfxKSGH1Gv0rYPh98RfHIw2M0uyFS7AAcnZWj5X9djp13BUaTUPG8St293Wd4LDQdzrQ18TceLeHVCYDkyJjNGoHcientWGXcUXLELAk+87fegEjYOO/EKxakBi5/yxH6xQ3iviss+W2w0303j3OlZ74OYS89/bSu2wJuL5F10/Kk3RriGlv4lYnMGUeXtJE/Ube0US8F+KEkC9b06lTJHrBEn86yVc1vyupB9f510tzXcjvFFhR9OYHiFu8oa2wYEAiOx7d6lMwAk7DesG5D5m/Z7uVm/wrm46Bp+Ydv7nvWw4nF57FwEzNt4JMbqdzQZoxfnTny7ir7oHZcOCQiAkBgNMzAHUnfXvVIMYsbfcGh69o/97UQcD5fu4wgLKr33msuVbZSMb0iLw7jmIw1xmsPlzAgjdfttI71Kw2OvXSWul2Y7sTJ/7UeYP4WKok3Gn1iqjj3KT4aXtkkdRWPLEp4WM8E5zv4NhDkp1VjKn/2/Ste5Q5ot49GZQVZYzKTO/UHqK+c8Risxg0cfBziJtYx7ZBK3LZ+hXWq2RaNyZgBJoO5y+IFnAxbANy8wkICBA6M5Pyj7k9qf5u4/+zYe5eMEjRF6Fzoo9up9Aa+ewbuJvnVnuOxJbcknc/32osSVh1xD4gY2+TDeEhkFVHQ6aNMz61XDmDG2z/vrwWcwPzJ19Ij02oz5U+HalQ2IYsf3Z0FaJhuD2LaBFtgKNhFTeT8LrDrYB8n8/wBvFOLNxfCvH5dfJc/0no3+X7TR3ZxZG+o/OgbnfkGzdBuWQLN0aqV8qlhtIGx/zDUU/wAg8wtirJt3v/mLByXe7fuv9YIPqDWoz5E8mNwNBBqi5q5ps4G3mfzOZyoDEx1Jg9YH17AkM8f48MJhblwkBgItggmXbYQCCe/oAT0rBOLYu7iLzveuFnJOvYT8oHQelaswkaNhvjJB/wAfC5V/+3cDN9mUT9xVviPi7gFVY8S4T0RIjtJcjX0rFVwYbfTtFXmC5HvPaZoHp37/AKUnJLs0oN9Gz8F5+weJgBjbY/huAD7EEg/eidXB2M18sXbdyycpzK6EdYP0I/jR7yZz1fS7bS6+a2xAk6DXoRGknqCOszRYnGjbCarcXfzGBsK6xWInQbfr/So1aMHlKvTXlACqVgbYbNPYVFqfw4aE0AUnNPBTfw9yxMZxCt0BBBBP1FYTy9y69+64fa2SjDcZgSIHtFfTbIDoayi8iYbNFw2w927cZhbNxjndmGgBOgjppFTyOkWxK2BnMXK72tUWV7dv6ULsWXQiB29a2bhWMa75SyX11K3FESB3HQ1WY/D27zEfstnLr5muC2xjsI1+9Sjkfs6JYU9oy1nET/Clh7zTvG+u0EAka95on4xyuDJsyCN1Jn7EdKouB8CfEYqzYH/1LiofQH5z9FDH6VZTTOaUHEKucOY3xFjDMw18NczdWdQVMTrH4j0l/Sg0YkyNYj3/AFreufOTLWJsIloC21sQkaLlVYVTHQaa71kQ5Ru2LzpiLbELbDqEIYtmMDVTpqHGsfLNabpCW3SGMDwi/eA8pjtuf1/WjbgnL4sgNfe3ZHQXHQE/c77zFLlLha+Kos2XsyYYMVIIgkkEMdv5Vc8awq2rviNhzfkGNV2HSW/Ietc0p2zshClZSc0cGXKXABBEhgQRA/djSs2e6VYzWz4LK6sBh3sg6lHAj3GUlZ9vrWS894bwsUyj5TqPqAf41rC9tE861ZG4edd+sj7Vs1nFluDs8yRh3EnuARvWEYK5lYE1tnIKHEcOuWjsc6A9sy/wJq5zGQDB+JfVRqGj9Nf0rZ+U7FmyFVrltDpozKD+dZ1yfhCuJZbqkvaDqQASFKPlOxE66b0YYjGKpZTw83ezZbesncF5JqGVWzpw6RqSBCBDg+xBqk4/bslCHuIv+pgP1NVHK2CGb/dtbBUsFHSPSYH0qj4vag5/2NcRmJ+bLoJjdp69AOlSpFtozjmvh4tXSykFGOhBBEj2op+DmFLYi5dP4LcR3zNofspqZjMOt6y5u4OAskIsKTlBMqVKxoCde21Xnwp4YLeFa7+K9cbpELbJRR+RP1roh0cmVUyq+M2NKrYtzAOdvqAo/IMaoPhhh1l7rADWMx2AAk69Ktfjavmwvtd//T+VP8q8Fb9kRABmZcxB6zrFGXo1gW7DO1zvgbRCtfBPorn+FXacyWGXMGkRO1AmFwnEARZFjDpb1k5HdyemoyrEx2gdaLOF8FtKHttBYr9jGsVLo6avbKfGc23rxYWMHcdF3diqr+Zk/aqDhNprXFLN5VKpirdwMoMjOmrAx2IQj/WfWr3G8ovdcNbxV5LcRkS4UUHb8I1+tWljhYs+EoYsUaZaJOZWU/ckfatQf2J5Y/VmYfE/mA3sQLSNFu1oNZBbQs2n/CO2Vu9Blh/NLHf1Iq0+IWGa3j7ynMdZBYkyreYGeu5H0qmwWFuXDCAk+1WZzLZe8Fw3jXkRNswmB9/ymt24ThALcEb1knA8PYwo/wDibjpcIjyi5pPTyKa0PgFy+yShZk6FswMDvm1B9DXPN2deONIB/ity+9u4uIRSbZ8rkdD+EnsP5CgVXKAQeo+8iK1zjfEVfPaxOIW0rKRkLLLD/Sdxpv6VkvFF8K4VDZlnysIgjp/YreN6olmjuz6B5e4gMRh7d0A+YRsRqpKnQ+oNX1nCwpJ3g/Sgj4K3C+BM6i3cZVJmdYc/YtFaFFWRyvspaVesINeUxCqzwIhB9arKt7Kwo9hQB7euBVZjsAT9hNCuBsKw1iiu4kgg9QR96zy7xbwSweYUxCgsSRpoBqdqhn6R1/G7ZdYXw5uEFZjKACJ19BUY8t4bEIGu2VYzrIEysjr2k/ehd7eEuBnbCYlZMllV/uQpMR2I+lEPDeLWlt5bD5wNCScxnrM7GoU0ddELimBtWEKoIHuT+tUXJ9hbeLTEBc7ByuUFRkFzNazEEyTBY6dKmcfxefrVhyxg9VYBcwylnB6fMFIHXYfU1uF+iU+Pv0aHesBonpQxxnCoMXJEFrVpfojXm/W4aILWN/e+4qj55eLSXlPyNBPow/mB966Mi+rOPC6mipbmHB4e/cW7eCsqAAR+9rp+8T6VecIx9u+JVldejDYis9w+O8S54hwzE6AHRiYn9wMRv1ir/h3HAp8MYdrMaiVChtZO3X3iuRo9BMJeMYpLaHasa4lg2xeNLhAyoR5TpmgAkD1/mKNuN43NuaDsXzR+y+IFs5i48rZoAbWQwjVdjpG1PHd6J5KrYP8ANGDRMWtm0NQQpjqzHQQOwI+9bvy/w5cPYt2lEQon1Mak+tYfyNgP2vHL4pLalmMwSZmdREf0rfwIrsS0cMpW2zOrODbC8SvFvMtwXGBywPMwdR2JAn7UacPuqygkE+wH9io/HOHlmFwAmPmEiAACM2up0PTtVRwvinhg6yBXNlR14WmtFoea8PhrxF51UmQEGrKB+96ncCnOE8Wt387W4uJM6eVkJkwyn7gjcUN3eN2bzsxwl120zEWGmB6RLU/h+YwjeGMNdtljrKGPQkjbTvWK0Wr2TuPYryuqjU27gA6yUMfnFXXBMCtixbtpsqj6k6sfqST9aHcI3j38p6g9Y06we8UXKIEDYVfCtHH8h7AX4mYNrmWGaBbY5BBDEMCCQeo016TVdy1xoqttToVABn001or544fcuYcvZnxrMugH4hEOnrK7DuBWbYTiC3DnEA5VYidRMiGB1B0n1BFOaseKfRtPD+JKy7iaF8VzJbwmJJuB3ZtlRWYhI3MDadKquF8QZddxXl3mbFu8eAqR1ZrckdAAZ0+n2qNHWE/BeMNcD3BauW0LQFcQdhqB2Mj86lcGxvi4nTorE/kP40H4XjGKa5Ba2UGrAGWHoCqKPoaJ+RrWa5dudAAoPSSZI+gA+4rUF9jGV/Rkf4q8vDEYU3FCZrcE+XzFZiA86CTMQdulC/w/4clq0CwGfM3/AFEfwrTeYmDYe8i+ZijZQI+YCV/MCs9w9+2YNpw6gkAiYMMZ313mt5TnwUaBYw9tlGgqqxfM+HsPluXFUSVC9dBJPtTWCxZjfSoWM4lbzlkwhumMrPCJI9GuxnHtNc+jsRZcKu2MXbzAK6zIOh0P6GhLn3lm1eSLNs51dMqopJILBW8qakBSTp2q74PxC2qsiW/CaTmQiIJ1mRow9RpU3lYm5inY7In/ADMQB+Wat4/5E8uosueVMF4OFt2hZWyFGiKXI1Myc4DSSSTOtW9Kva6zzipxIhj701UnHjze4qNQAqs8JfzD1FVldo5BkUAXFZzzZhRYxZYmEugspO2afOPedf8A1VoVm6GEiqjnHg4xWFuW484BdD2dRP2IkfWsTjaKY58WA9mzhy06Z+8a/emOKcQVPlgk6Hv9aAgt5SQJ00man8Pw11zGvua5WqO/m2Tjfa64HrWyrw8oiquoCgR7ACstv4VMKguXWC6jKv4mO+3QfmaJOEfFXD3HyXbT20gRd+YM3XyDVQdwdesxVsTObOmFJFc4/hPj2Xtn5bikaHUdj7gwfpT1zGW7ypctOrow0ZSCD/X0rvDYgr6irnMtGN4jga2LxS8M1wGGVnIj91lgglSOoq2vLZtWxlukRrlZs8H0O/3o0+I/BrWLwN14Hi2kL23jzLl8zLO+UiZFYnguD3GIlq5pxo7MeS0XrXmxDhFmO/pVXzzgjbFoAaCdfXTejblzg62hO7dzU+9hElrl7J4QMnxNFIgCCfXbSpRnUisocosq/hDyoUb9puFvMnlUAqFn94ESfQgwd/bUzgex/Kqbl3nTBYu6bNhiHABAZcgbpCTqSNNIHpRIzAb6V2nnEI8Pnc6e1Yvx7E/sWMuWpJRXIB/y7j6xAracRjei/esj554b4mJuzuCP+kVPJ0Vw3Z2bmHxK5v2lrbRrlJE++tcXcbh8MhAvm4e7bn9aDf8Awd50p7C8DYsJqFHVzZqfw2wAu23xJPmLFFHYAKx+pkfajQYH/N+VB/ImNSxb8Iuqln8qswBYlR8oJknTpRo2OtqpdmCqolixgADua6YfxOLJfJiTAr1k1mvPfALVlWNsQ7EwomImSQOmrRpp+ddc986m/Zaxhc6AlT4+YoYVg0Ll1UHQSTO4gUI4HjFxn/Z8bnW4AAr3SwYg6qHL6wdw22v1om9aNYl9tldw/j7WjlcSAaL8LxTA4hZvEN6NuKpeNcGFwSR5hpI0P1FB93AOpjeoaZ1W4mr4Q4e4ww+BtgudYGiqOrMegFHXCOEtYsraXYasdBmY7k/wHQAUAfBHA5XvudwgE9szf/ya03HcQW2pJZQOrMQAPqetWxxS2c2Wbk6IlxMpg1mnN4GGvHwxCtLEDaWOZo+pJ+tGHEuacLZXM10PIBAt/wCIxB2MLsDO5gVm3FubUxWIf9oTwkZptsIJRYCgN0YQBJ219jRPa0GLUi34ZzIpEM0UR2r1m8P8Rg3UCdKzjiXBHTz24YETKagg9Y3H5j1qoS64/Ew9jXK0dqk0aXxjiVuyDlcR0GmlGnJHD2tYcPcEXLvnIO4X8A+2v/qrJvh1wY4vGrnlrdoeI89YIyr9WI+gNbzV8MPZzfIyXoVImKVQMZiJ8o26+tXOUaxN7MfTpTNe0qAJ2Fsgpr1qJdtlTBq0UQIqHxfGWbNsvfuJaQficwPp1PsKAI9q6VMilx3mTDYS14t5wAflQQbjnsqzr77Csm438ULruUwlsBNRmcMbjdAVCnyzvBBNBWKR3LXL5Y3iuxkNpEFy0kTrpEnTakzSQfW+GhrhOwOsbx6esVf2bFvD22uNAVFLMx2AA1qbgeDEpaYQxZEkjUGVHmBG870J/ETjdsgYSycwVgbzCMrMvyoO8NqexUDWDXBCXkklE73JQjYIcw429iLviXVZAwlFIiLZ+UjvPcbkHtA4wPE3RcjAXLfRXzSkjXw3Bm3OhI1EgSDXSKGt5DAZWLKehDRmWemoDCe7d6iONQPy79hXoKKqjibbdhBwfjeTM1pmw90SRmcG3cVYJBLR54zQCCDESD8x3ynztbxTCzchLp+Uj5X9gdVb01/hWT27BJ7k/n7dh+tMYu54WVvxZgQskHTUNpquo0Mg9R3pcaEz6Dx962ttxcdUVkaSxA8pBDH1EGsh4U+QhY0J0ND+Cw13H308Rgz3HVS7ElixESZnQDUxHSBWwYbli3nzswW3bBYs0AR0k7AAbmub5GSMaTL4F2yvXFC3bNxzCqJJ99AB3JOgFAXHuOvinltLanyrOgHXXqx6t9BVlzlzEmIvhLIVsNZ+VSDlusRDO+xMzlGogSfxGqTF4YF4SQhylZhm8wBCjKfMfNlnTbYHQUw4+K5SDLkvS6L3hduxfWLKeGyq5NlmzyF1lHgZyFklWGYZSQTrRNw7nE2Qq4gl0GgYS1xR0kbuokDuPWgq0LeHaXutbuJplUP4wJWCuWFVTBIMtGp3qDiuMLoLdqROvjEsT7C3ky+8mfTY63eiToN+Z/iKyoRhbTLmkC84Gh38q6iY1BJ0/dNNm94mW7JIuBWDEkkggaknc9zWek3L7wSWJnKs+VRuQuYwiiJ3gRR38OQtw3MDcYErNy0wMrE/4ig7ESQwP+qs5k1G36N4qTo6u4YTTliyBrRBf4G6mCJqZw3gBfRoVRvXK5pKzqozznHFhLCoQCz3AU7rk1LA9Ogn1rkcbxWLtojXBeFvVkVW8TsGcZR4nuM28nWqzj2KTE4q45Yok5LULmAtqSFmCCAdWJAYyx0qpxnDXtkZ4IOqsvmVo6q0eo7ETqBXZBPikcc5WwrxPGQgQWEUXAJd3UM63JOiK0qgX94jMT2iKF8VaLEkkliSSWMkk6mSdTPrTtri19YBuF1Gy3P8RP8Ahbb3GvrUocZRgPEw67jW07Lp18lzPJ6iGUVqMXH0ZsueUuINfAw7z4sHw5H+8Vd1B/Ey/mNNxquIYQTtBqlx7BmRrd3MUVPDKhlyhPlyhtUYETGoJMyZrROC4ixxK2HJC4lAPFTbN0zAfunuNtjtXNmfD7Pr/Dpxy5aYEjjeIwJtNauFFctnUKGzAGBKkgNGukjrrUXFcbGJvm9ec3MolReKW8uojIMxUAdhrtvV58SMMlrwSpGYi4pQiQUBUhiP9cx/SgW8mYZlTKo0Pmza79dQD9dt6rhlzgmiOVVIKMNiEU3FbyMLd0gOjH/EyysLmBRyRGbYTPaqniGN8RAnhW0hgxZc2aQuWJYmFJLEgaajtUDDOACuUEGCDrIPp0j6fbq/mjfbvVlBXZiyZwLjD4bRhmszJXt3Zf3G/I/mDS5wW3iEW/aOdHEqw7bEHsQdCOhFCXDbeQ+MdkkrIkPcghAO8EhyegXuRNzyRzCMLeZbzE4e6Sbky2W5/wCYANZOzAbgz0gxzY7VxW/9K4stafRbYHiF3hCNdS0twOQLgbMCAJy5WWY1MGQdx2oh4Z8VrN5M37Jf0HnyG2yr38zFTHuAfSrUYPC4y23g3rd1SCGAM+VgVMxqpgmJG8VhfG+ErhsRcsXZzWpEoJzzqjHO0JoVOneNImp4MvK4+0GaKu0b5hObsPiAioxRrgJVLsI7AblRPmHqJqZXzQcK6RdUEEEMrDoR8pkbHTStZ+GvOxu3Ew+KYszCbd1soltfI501iIO5Oh6V1EKNNwdiPMRr0qHetwxFWorxrYPSgRX8wcZt4Ow9+6fKuyiMzsflVZ6n8t+lfO3MfGb2OvtevNqSQiSSltTGiA7aLqep1ol+KHMn7XfKW2mzaBVI2ZjGZ/WYgeg9TQdYEx9aY0jzwgvyk5u40A9up/KnrKV21uulED2ppDLbCczYm1YOFS4RbbaPmUa5gjbqpn+USaq0TtsKexGDNoKW3dFcDXQNJAM9dB96ZnSsxgo9Ls022OXGAFQLN2ST+vQfzI/I17iLvTsJ/lXtlMsDc/fXf+zsK2ZPcfcIT3/SotqzEErInbUA+mmv2rvioMgGAR0DBvuVJE+xNdWoGp2GvuegpASrd4qyFQEcEOMogKQcw07giddauOaebb2NCp/u7Qg+GpJDMPxMdM2uw2HvrQ4jMdgSz9t/WKQWsPHFtSa2hqTSokWU/OvRjHtvKsVInUGCJBEgjUaTr/WvDegj/ToPrFR3cHWfY9p6H0/lWxHnhAbfb8qct4ZmkKCSBP59SdB7muLZ1EaDYj909vbb7Cn7agmOzf1H60DHWdVGRFEmA7ySXgzC9FSRMASYWT0qZwLiTYXEW76gMbZJgkgEFSrAkbSCfyqItrrXQWk4pqn7BG7cucdw2OWbbQ4HmtNAuL9PxD/MNPbaqjnnnJMGpsWSGxBBB6i3I3bu0bL9T2ORePkIcEqV1DAkEH0I1BqPbuZpYzJk66mCZ379TXHH4UVLvX4UeZ1R4i6+2lO2miVZcynU6wQdRKnWD7gg/YjyztTiiu2iYxfww3UyOsiGE6aiT9wTTQTT++9SbxqJnnKvU/kOv5T96Yh7Dz8329qfS89q4ty0zI6wyspgif1B7bEUw9ydBsNPcjoP41Oukth7LlmbKz2wSVIVRDKoE5wJLkT5e0GRSavTGReNcUuYq6127GYgCFEKANgB0EyfqarwNtJ9P+1dsDMUnED60lFRVITbbtjUgajb71PtnMu096gHb++lP4K7Bjvp7mtAS7LaZSScuiz+70H0rsivLtvSRv8Ar6fWuFekByj3LLi7ZYow1EErHsRtXHEOI3MTcF28S1wyGYwZgADaNI02pwt0qPicMyFSflcFlIncaEGRo2x9mFLirsB3CSu2h207dj3HpTV1QCIAADTAn379+0U7miPWm7p1H1/hTA+gOQuZv27D5myi6pIdVmBqcp8xJ1WDv37GCavm7gPF7mFvJdtsywRIB+ZZBKkbEHsa3zhvMOHvWkuC4EzCcryGHQgikI+abbTpXtl9vr+tHmJ5LslRbXyX1UZbgZmS9G+ZSTlPcCI9RQJjsK9i41u4pVlJkHsdQQeoPelGal0Uljcex8XaNvh5YtTcvEW3vLlWylw+XMzAFyIPyqZHrG01nyEnXpMT0neJ70Q8CuXAzeGQMoVvNmAlW0YRsQT32JGokVowSefMaxxIts2c21gt3ZybrdTpL9/YAaCh8TSnbvD7t+b+YuXuumgZna5CPtsARcBmdMp9Kducu4xbjWxhrzqrFQ4tuFaDEifwnoe1LkhpMqrrRHrr/KpFlSBJ/kT10/v27l7BcLuvdYG2wZdCpVsw/wDQBmP0B3pzidk2SUeQ+kgq6tqJ1V1DDTXUdaadiop7xJJnqRTq66dAfua4xXQ1xaeABQFmgco8v2wtrE37uXxW8O0gjRGbw2utIMQSYHX11AE+M4X9nuvaJk22ZZ75SR/Ci7gvMwtYVZZQ1lLSWwS0jK7M0KGhjOvmEGVH4WyjHCeEX+I4hwhAklnds2UEmTsCSZO36UNpdgk30VSOSABuJiu0cDXp+JT09Y6/x+lE2O5Dv4dHvePYYWxOVS+ZpIXYqI3ofYSZAhux6+n9aSkntDcWuyPfXKYGxGn01A+nT0ntTtu7BJ7gGmruoyjSNV9CPwn2/Q1F8WY9v50wLixiBThYVS27hqSt80xEt7BuOtpSNSo12ljAmvcRhTbYoT21GxUgMpE6wVIImDrqAdKN+ROGW0wxxb2hdv3Lht2JGZUYZiXIggEZTEjcKNM1WXGOFJicHdZrQXE4e2ji7/hzdtaBRcyaF8oAMDLBBB1FIDNUubntXhxNRcS8AjvUYPTAmm9MntUe1qd4gAE9gBMD19elc3WhI711ZQt5RGmpJggdfqfTagZ09wadB0A3PsO361Lt3yLOXMkC4PJC5wSkSrb5SNxtKqd64a0FEKJY9TufUnsP+1RsRcOSNDEQYE/fcj0M+kUAFuC5be/glvWyC4N1wmzG2pS28d2DJPsaFsQ2g9daPvh9xlVw6ykvYJKxEsHuFipJMwfEiAG+aY0mgXjjKbzlPkzNl7QSSI+hFAiEdh710mh/IfTQ/wB+lMs8Ae9O27q6dx6Sfy260AWaZomZHbr96b2Jom5C4VYxjm3cbKQuYDKxLDqB5gARodQZ17GizF8gWXuW5ZvDRSGChEZ28uUk21VYgHWJ21qcskY9lI45SWjKrjUd8mWbONwww2ItKy5yiXAUW5ZuOcysJhsjEhTE6hdN6t7/AMOcGdjeHs4P6qan8G5Ts4ZXW3culbmXMGuGDlMj5Yqf/RE3/wA8jH+Jr4Vw2ydVkfnE/lP1qGL8mt2/8EwiEk2LJJ3LIrH7sDVdiuE8MbyNhrILdVUIR9Ugj6UedfgPA/0yS5fjbfT714MS3UknvNWvOHBEwd8LbLG2wlcxkzOonqNVOuuvpVD4qdTr6EAVZOyLTTo3e1gyBliRoRGhVvQ9u3vFQ+NcvDENbuZvDu25yvAbysCGVlOjKQTof0JB6XiRNdXeIgDVorhVro9B09MjYTknCLbFpwzoHLgM7ABmAX8BBOgG5NW9nlXArtYtT6jN/wBRNCHFuYQv4/zqmw/OWIJi1be4O6gkffat/Z9snUV6Nct4ZF0UAD0AGwAG3oAPpXl4gA6TQpwvjWIYA3QLY/d0LfWNB+f0qyTiU1NspFEp7xw9q5eCzcIG8SToqAyR5RMx796yPjPB7zN4jeIz3XMkoHBZiTOa07RJgQVH2rSOK4o3cqDYeY/oP40OcX4s+HE28pcHQN0EamN5MwD71vHNx6J5IRkrYK/7B41hJ8Mf5WfX/lGUfeqe9wPEo6o9l8xIiFLAyQNCsgmT0rQeCc5pe8l3yXB3Mg+xohS/bcaEaa+xGx9635ZJ7Rjwwa0zKHsTbjwnDquYtlbKFBMkyYG0TG4jfSj/AJFui3hBmuMsZjAEKssYJnqRH0iplvh2GWIUADPABIH+IIeQDrPrt0qdw+2ltctnyLJMAzqdzrrSyZVJUaxYnF2QOcOL22wFxPFzM+QAaa+dSYy6jQE1mebSDqR960Tne4xwoV2LZrtpQNYBJ377A9dp23qbwLgeGNsAqWPfO6f8tshfyrWPIox2Zywcp6OMBwm3ds4Y5kZrSp4OKtjLlZdhcUHza9z1Pyk0K/ETlBrebFWreUSfGRdQpOudR0QnftvprR9wzha4ckIDl7HVSpHywB8w/eO4+YneusUxIaVdlKxl1JZSQMvXpJ17VhZftaNvEuOzA1Mb174lXXMXK1zDP5SHts5VSJ03KB57rBzbaN1Ugc3OXXW4iWw15mtWboyKdrtpb0AaliA0dzBMV1KVnHVFzyfx3wsqO0IrloILJDSH8usPDNDZSDJB0q05l5iW6Stt2KlAm2WBqXzZUQNM6AJA0MzEVnCOH3EKv4DXFIBVco1CsCYkHojqQBue8VMv8HxN5Ay4ZrYWAFgAsdRsQCNycx7dSRT5IKfoBsU8tXlm0T7UZ8N5BxE3Des5tLbJluBZPjJ4iGdQfC8TUiAQIJqViOScQbNyMMmckC2q34VBMlmLXPNp5QveSdgCvJH9Hwl+Ge4m5OlW2BtwAq6n7knvHWp6/DziB1NpVjvdt/wJo95a5esrbUOrM0AkBmRQYGkIQW92k/pWJZYo1HFKRnjYR/8Ay3JO5yN/Laq7H2yBlggwDBEGOhjePWtoucvYTfwF/wCJ/wD3UI8YsCzisJ4bMEGJteV3dkWW3XMSV0nQGDJEUo54vo1LDKKtgdy9aDFlN3w+jAkCRBMHUe3sT7U1iLGb5dS7wuo16bzFbjxWxaugi5bR/wDUoP571QX+B4d5ygoT1Ug7REZwYiBAEUvOvY3gfpmV4fl7E3Wi3aZwFViylSsMJGswTEGBr6VJ4Xwdrlzw1Z3YEhlVIiDBlroUJHqCfStc4XhUsWltoRA9I20G3oAPpTKcLtrdN5YVz8xH4vcbT61l5/w0vjr2yo4Lya2HuW72dVdSCIDXG9ZZiq6jTyoKPGxCxNUWKxoUav8ApQzxXmXw5hqjJufZaMVBaC3H8UC9ao8Rx/oDQVf42106mBXLcTVRRwB5LCTH8caCSYqj4bfv4m7NtGZQfm0C/cnb2qy4FwBsT/i4iVt9EOhP+rsPSjO09myAqwAO1N6QJWV9rlxbrJcxSq5TVV3UExq22bbbb3q+S4ijKFUAbAAAfYCqXG8dQT5qpX5jSTrWPsb+qKTE80wNDVPxHit9mCMrISAYYFTB1B1Gx79a3XgnIuBwrB7dgM42e4TcYHuJ0U+wFZV8dL7DiVuDthrf/wCS6a6vGjheZsg8E4faBD3yXPY/KPp1+tFlvidkCFgVmWE5idRDKGFSTxq0w1BU+lYljbKwyo0F+JW/3qcw/EUOxrM7nEE6MfrTX/izD5TFZWM350GHHeOumIIUgLpH2H8ZpvF31vqPEKt9NvY0L3uI+J5mGvcU0uKI2p8DPkRNx/D1Q5kIkfau8Bxtl2PuKrnxU7mq+7fEyK2o32Tc66D/AAnHVbfQ1f8ADccpO9ZJax0VZ4PjzJENWJYmUhmXsPfiLeIwisoJyXrbH0AzfxIH1qz5fxBKArqKDrXF2uJ5nEdR0j1qRwHmBbLFQQV6R0isuL40bUlys07D4hjuIqSt3vQn/tOjDRoqOeYFP4qnxKWGZa36V4blr0oTPEhHzj71Fu8SH74p0IMrmPtLUa5zBaXcis64hzBbXrJrvhmGxWK1t28in8byB9BufyrXEzYX4/nm3b+VWJ9opzgXMt2/5hZ8v7zaA+xO/wBKh8P5Ntp5rzG42/mgKD6L/OauCiARIFTb/Da/ssXxU7wPaowxFtRCwPaqu9dtg6vTSX7Y21ood0WV+/IoaXCW8RfYuJ8IqyzqA+sEidY10NWHEuKhLZ2H60FpxYpmYfiP6aCtRX4Zk17LLmLjGMsEjytbP41B09xuPfWouE48WAiCfQ1DPHz1196HeLYhC2a35D1jY/SqqNkpzraYbrx9hvTn+0PrWfpxJ9JaR3P2pw4wHWV/4h/On4zKzf2GN/Hq+hahfmpFR7ZViwKmZ7g/1FQ/2vrmH3FQMXjCzTuBWowpmJ5E0TcBYuXWCqN9ie1H/BeB4exD3GDuOrbA+goG4fzEbcnLrECqx+IXXJm4xmetNwbEskUjRuMc7IpNu1rGkiIqlPMLHvQb4R3qRwkHx7Q73E/6xT8aF5mXV7jGbQEfepVvhWMcBlwmIZTsRZukH2IWDX0l+zoDoiAz0Vf5U7NLxoXlZ5WAfG8zxSO1i1+rH+NKlVSQEYeyMpZtFmPU6dK5GGH9O1KlQBEa3XJSlSoA6RiuxIrrxn/eP3pUqQHuILaZpmOsjSuEt15SpgJ1im6VKgDoXDtJinsLfKH0pUqVDuiZcxxiZ099aVvihHWlSpcEx832Prxdu9drirt05QYFKlWZRSNqTYU8vcMtW4cgM/ckE/0oku8ZuKNI+hpUqhI6Y9FZf5ivf2aqsVx1+pA+te0qEhNsrX4/B3k03/tM/T+FeUqoook8jRDxHHXbc/nUG5jvWlSqiiicpsZF4tpXNy2Y194r2lWkZtjbHyAdZ/T/AL/lXlsxuJB+/uK8pU0ZOStLLSpUwPMtO2F1FKlQBKj++9d8JT/4qwO961/1rXlKkB9atua8pUqQH//Z"
+          alt="Hero"
+          class="w-full h-full object-cover opacity-30"
+        />
+        <div class="hero-bg absolute inset-0"></div>
+        <div class="hero-bottom absolute inset-0"></div>
+      </div>
+      <!-- Blue glow -->
+      <div
+        class="absolute top-1/3 right-1/4 w-[600px] h-[600px] bg-blue-600 rounded-full blur-[150px] opacity-[0.06] float"
+      ></div>
+      <!-- Red glow -->
+      <div
+        class="absolute bottom-1/3 left-1/4 w-[400px] h-[400px] bg-red-600 rounded-full blur-[120px] opacity-[0.04] float"
+        style="animation-delay: -3s"
+      ></div>
+
+      <div class="relative max-w-7xl mx-auto px-6 py-20 w-full">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+          <div>
+            <div class="anim">
+              <span
+                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-mono tracking-widest uppercase text-blue-400 mb-8"
+              >
+                <span
+                  class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"
+                ></span>
+                CS2 Official Merch
+              </span>
+            </div>
+            <h1
+              class="text-5xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-[0.85] mb-6 anim d1"
+            >
+              <span class="glitch-text" data-text="MONGOLZ">MONGOLZ</span>
+              <br />
+              <span
+                class="text-neutral-500 font-medium text-3xl md:text-4xl lg:text-5xl"
+                >Official Merch Store</span
+              >
+            </h1>
+            <p
+              class="text-neutral-400 text-base md:text-lg leading-relaxed max-w-lg mb-10 anim d2"
+            >
+              IEM Katowice, PGL Major-д тавцан дээрх бидний мөрөөдлийг өмсөж,
+              дэмжинэ үү. Албан ёсны багийн хувцас, мерч.
+            </p>
+            <div class="flex flex-wrap gap-4 anim d3">
+              <a
+                href="#shop"
+                class="btn-blue inline-flex items-center gap-2 text-white px-8 py-4 rounded-full font-semibold text-sm"
+              >
+                Мерч үзэх
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a
+                href="#players"
+                class="inline-flex items-center gap-2 px-8 py-4 rounded-full border border-white/10 text-sm font-medium hover:border-blue-500/30 hover:bg-blue-500/5 transition-all"
+              >
+                Тоглогчдын мерч
+              </a>
+            </div>
+          </div>
+          <div class="hidden lg:grid grid-cols-2 gap-4 anim d4">
+            <div class="space-y-4">
+              <div
+                class="stat-card rounded-2xl p-5 bg-neutral-900/50 backdrop-blur-sm"
+              >
+                <div class="text-3xl font-black text-blue-400">#12</div>
+                <div class="text-xs text-neutral-500 mt-1">Дэлхийн чөлөөт</div>
+              </div>
+              <div
+                class="rounded-2xl overflow-hidden border border-white/5 aspect-[3/4]"
+              >
+                <img
+                  src="https://scontent.fuln2-2.fna.fbcdn.net/v/t39.30808-6/668646538_1601179852014477_851336845724993897_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=1d70fc&_nc_ohc=LOq5r4ydlrgQ7kNvwHoq1Br&_nc_oc=AdrBTnb4CZYnkXChnpof6-aNl0oMpzj1N6yQYgbT-MqEUdJA9J4axejZpKD3rfjnewI&_nc_zt=23&_nc_ht=scontent.fuln2-2.fna&_nc_gid=qbMpbEnAiVYWweLdvBqHLw&_nc_ss=7b289&oh=00_Af4-ArBvZMYnNjh6aZxaMUgXbf8Y-Ai8mq9oPeVf_H5onQ&oe=69FCA33F"
+                  alt="Jersey"
+                  class="w-full h-full object-cover opacity-70 hover:opacity-90 transition-opacity"
+                />
+              </div>
+            </div>
+            <div class="space-y-4 pt-8">
+              <div
+                class="rounded-2xl overflow-hidden border border-white/5 aspect-[3/4]"
+              >
+                <img
+                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBRrKDmbuUwmqBzdT1WOR7UADGFAPrH_iwfQ&s
+                  "
+                  alt="Hoodie"
+                  class="w-full h-full object-cover opacity-70 hover:opacity-90 transition-opacity"
+                />
+              </div>
+              <div
+                class="stat-card rounded-2xl p-5 bg-neutral-900/50 backdrop-blur-sm"
+              >
+                <div class="text-3xl font-black text-red-400">5K+</div>
+                <div class="text-xs text-neutral-500 mt-1">Зарлагдсан мерч</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee -->
+    <div
+      class="border-y border-blue-500/10 py-4 overflow-hidden bg-blue-500/[0.02]"
+    >
+      <div class="marquee flex whitespace-nowrap">
+        <span
+          class="mx-6 text-sm text-blue-400/40 font-mono tracking-widest uppercase font-bold"
+          >MONGOLZ</span
+        >
+        <span class="mx-3 text-blue-500/20">◆</span>
+        <span
+          class="mx-6 text-sm text-blue-400/40 font-mono tracking-widest uppercase font-bold"
+          >CS2</span
+        >
+        <span class="mx-3 text-blue-500/20">◆</span>
+        <span
+          class="mx-6 text-sm text-blue-400/40 font-mono tracking-widest uppercase font-bold"
+          >JERSEY</span
+        >
+        <span class="mx-3 text-blue-500/20">◆</span>
+        <span
+          class="mx-6 text-sm text-blue-400/40 font-mono tracking-widest uppercase font-bold"
+          >HOODIE</span
+        >
+        <span class="mx-3 text-blue-500/20">◆</span>
+        <span
+          class="mx-6 text-sm text-blue-400/40 font-mono tracking-widest uppercase font-bold"
+          >CAP</span
+        >
+        <span class="mx-3 text-blue-500/20">◆</span>
+        <span
+          class="mx-6 text-sm text-blue-400/40 font-mono tracking-widest uppercase font-bold"
+          >MOUSEPAD</span
+        >
+        <span class="mx-3 text-blue-500/20">◆</span>
+        <span
+          class="mx-6 text-sm text-blue-400/40 font-mono tracking-widest uppercase font-bold"
+          >MAJOR</span
+        >
+        <span class="mx-3 text-blue-500/20">◆</span>
+        <span
+          class="mx-6 text-sm text-blue-400/40 font-mono tracking-widest uppercase font-bold"
+          >IEM</span
+        >
+        <span class="mx-3 text-blue-500/20">◆</span>
+        <span
+          class="mx-6 text-sm text-blue-400/40 font-mono tracking-widest uppercase font-bold"
+          >MONGOLZ</span
+        >
+        <span class="mx-3 text-blue-500/20">◆</span>
+        <span
+          class="mx-6 text-sm text-blue-400/40 font-mono tracking-widest uppercase font-bold"
+          >CS2</span
+        >
+        <span class="mx-3 text-blue-500/20">◆</span>
+        <span
+          class="mx-6 text-sm text-blue-400/40 font-mono tracking-widest uppercase font-bold"
+          >JERSEY</span
+        >
+        <span class="mx-3 text-blue-500/20">◆</span>
+        <span
+          class="mx-6 text-sm text-blue-400/40 font-mono tracking-widest uppercase font-bold"
+          >HOODIE</span
+        >
+        <span class="mx-3 text-blue-500/20">◆</span>
+        <span
+          class="mx-6 text-sm text-blue-400/40 font-mono tracking-widest uppercase font-bold"
+          >CAP</span
+        >
+        <span class="mx-3 text-blue-500/20">◆</span>
+        <span
+          class="mx-6 text-sm text-blue-400/40 font-mono tracking-widest uppercase font-bold"
+          >MOUSEPAD</span
+        >
+        <span class="mx-3 text-blue-500/20">◆</span>
+        <span
+          class="mx-6 text-sm text-blue-400/40 font-mono tracking-widest uppercase font-bold"
+          >MAJOR</span
+        >
+        <span class="mx-3 text-blue-500/20">◆</span>
+        <span
+          class="mx-6 text-sm text-blue-400/40 font-mono tracking-widest uppercase font-bold"
+          >IEM</span
+        >
+        <span class="mx-3 text-blue-500/20">◆</span>
+      </div>
+    </div>
+
+    <!-- Players Section -->
+    <section id="players" class="py-24">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-14">
+          <span
+            class="text-xs font-mono tracking-widest uppercase text-blue-400/60 block mb-4"
+            >Тоглогчид</span
+          >
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight">
+            Тоглогчдын нэрэмжит мерч
+          </h2>
+          <p class="text-sm text-neutral-500 mt-3">
+            Дуртай тоглогчдоо дэмжих өөрийн мерчээ сонгоорой
+          </p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+          <div
+            class="player-tag rounded-2xl p-5 text-center cursor-pointer hover:scale-105 transition-transform"
+            onclick="filterProd('player')"
+          >
+            <div
+              class="w-16 h-16 rounded-full bg-blue-500/10 flex items-center justify-center mx-auto mb-3 text-2xl font-black text-blue-400"
+            >
+              Z
+            </div>
+            <h4 class="text-sm font-bold">Zitic</h4>
+            <p class="text-[10px] text-neutral-500 font-mono mt-0.5">RIFLER</p>
+          </div>
+          <div
+            class="player-tag rounded-2xl p-5 text-center cursor-pointer hover:scale-105 transition-transform"
+            onclick="filterProd('player')"
+          >
+            <div
+              class="w-16 h-16 rounded-full bg-red-500/10 flex items-center justify-center mx-auto mb-3 text-2xl font-black text-red-400"
+            >
+              9
+            </div>
+            <h4 class="text-sm font-bold">9Class</h4>
+            <p class="text-[10px] text-neutral-500 font-mono mt-0.5">AWPER</p>
+          </div>
+          <div
+            class="player-tag rounded-2xl p-5 text-center cursor-pointer hover:scale-105 transition-transform"
+            onclick="filterProd('player')"
+          >
+            <div
+              class="w-16 h-16 rounded-full bg-purple-500/10 flex items-center justify-center mx-auto mb-3 text-2xl font-black text-purple-400"
+            >
+              F
+            </div>
+            <h4 class="text-sm font-bold">Fierce</h4>
+            <p class="text-[10px] text-neutral-500 font-mono mt-0.5">IGL</p>
+          </div>
+          <div
+            class="player-tag rounded-2xl p-5 text-center cursor-pointer hover:scale-105 transition-transform"
+            onclick="filterProd('player')"
+          >
+            <div
+              class="w-16 h-16 rounded-full bg-green-500/10 flex items-center justify-center mx-auto mb-3 text-2xl font-black text-green-400"
+            >
+              B
+            </div>
+            <h4 class="text-sm font-bold">Blitz</h4>
+            <p class="text-[10px] text-neutral-500 font-mono mt-0.5">ENTRY</p>
+          </div>
+          <div
+            class="player-tag rounded-2xl p-5 text-center cursor-pointer hover:scale-105 transition-transform col-span-2 md:col-span-1"
+            onclick="filterProd('player')"
+          >
+            <div
+              class="w-16 h-16 rounded-full bg-yellow-500/10 flex items-center justify-center mx-auto mb-3 text-2xl font-black text-yellow-400"
+            >
+              A
+            </div>
+            <h4 class="text-sm font-bold">Annihilation</h4>
+            <p class="text-[10px] text-neutral-500 font-mono mt-0.5">SUPPORT</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop -->
+    <section id="shop" class="py-24 bg-[#030303]">
+      <div class="max-w-7xl mx-auto px-6">
+        <div
+          class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6"
+        >
+          <div>
+            <span
+              class="text-xs font-mono tracking-widest uppercase text-blue-400/60 block mb-4"
+              >Мерч</span
+            >
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight">
+              Бүтээгдэхүүн
+            </h2>
+          </div>
+          <div class="flex gap-2 flex-wrap">
+            <button
+              class="fbtn active px-4 py-2 rounded-full border border-white/10 text-xs font-medium"
+              onclick="filterProd('all')"
+            >
+              Бүгд
+            </button>
+            <button
+              class="fbtn px-4 py-2 rounded-full border border-white/10 text-xs font-medium text-neutral-400"
+              onclick="filterProd('jersey')"
+            >
+              Жерси
+            </button>
+            <button
+              class="fbtn px-4 py-2 rounded-full border border-white/10 text-xs font-medium text-neutral-400"
+              onclick="filterProd('hoodie')"
+            >
+              Худи
+            </button>
+            <button
+              class="fbtn px-4 py-2 rounded-full border border-white/10 text-xs font-medium text-neutral-400"
+              onclick="filterProd('cap')"
+            >
+              Кэп
+            </button>
+            <button
+              class="fbtn px-4 py-2 rounded-full border border-white/10 text-xs font-medium text-neutral-400"
+              onclick="filterProd('gear')"
+            >
+              Гир
+            </button>
+            <button
+              class="fbtn px-4 py-2 rounded-full border border-white/10 text-xs font-medium text-neutral-400"
+              onclick="filterProd('player')"
+            >
+              Тоглогч
+            </button>
+          </div>
+        </div>
+        <div
+          id="prod-grid"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        ></div>
+      </div>
+    </section>
+
+    <!-- About / Team -->
+    <section id="about" class="py-24 relative overflow-hidden">
+      <div
+        class="absolute top-0 right-0 w-[600px] h-[600px] bg-red-600 rounded-full blur-[150px] opacity-[0.03]"
+      ></div>
+      <div class="max-w-7xl mx-auto px-6 relative">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+          <div class="relative">
+            <div
+              class="aspect-[4/5] rounded-3xl overflow-hidden border border-blue-500/10 border-pulse"
+            >
+              <img
+                src="https://picsum.photos/seed/cs2-team-mongolz/800/1000.jpg"
+                alt="MongolZ Team"
+                class="w-full h-full object-cover opacity-70"
+              />
+            </div>
+            <div
+              class="absolute -bottom-6 -right-6 bg-neutral-900 border border-blue-500/20 rounded-2xl p-6 backdrop-blur-sm"
+            >
+              <div class="text-3xl font-black text-blue-400 mb-1">2014</div>
+              <div class="text-xs text-neutral-500">эхэлсэн</div>
+            </div>
+          </div>
+          <div>
+            <span
+              class="text-xs font-mono tracking-widest uppercase text-blue-400/60 block mb-4"
+              >Багийн тухай</span
+            >
+            <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-6">
+              Монголын<br /><span class="text-blue-400">хамгийн том</span> CS2
+              баг
+            </h2>
+            <p class="text-neutral-400 leading-relaxed mb-6">
+              MONGOLZ нь 2014 онд байгуулагдсан, Монголын хамгийн амжилттай
+              Counter-Strike 2 баг юм. IEM Katowice, PGL Major зэрэг дэлхийн
+              хэмжээний тэмцээнд оролцож, дэлхийн топ-15-д орж байсан.
+            </p>
+            <p class="text-neutral-400 leading-relaxed mb-8">
+              Бидний албан ёсны мерч нь 100% оригинал дизайн, өндөр чанарын
+              материалтай.每个一件мерч нь MONGOLZ-ын мөрөөдлийг агуулдаг.
+            </p>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="stat-card rounded-xl p-4 bg-neutral-900/50">
+                <div class="text-xl font-black text-blue-400">50+</div>
+                <div class="text-xs text-neutral-500 mt-1">
+                  Олон улсын тэмцээ
+                </div>
+              </div>
+              <div class="stat-card rounded-xl p-4 bg-neutral-900/50">
+                <div class="text-xl font-black text-red-400">#12</div>
+                <div class="text-xs text-neutral-500 mt-1">
+                  Шилдэг чөлөөт оновлолт
+                </div>
+              </div>
+              <div class="stat-card rounded-xl p-4 bg-neutral-900/50">
+                <div class="text-xl font-black text-green-400">10+</div>
+                <div class="text-xs text-neutral-500 mt-1">Тrophies</div>
+              </div>
+              <div class="stat-card rounded-xl p-4 bg-neutral-900/50">
+                <div class="text-xl font-black text-purple-400">5K+</div>
+                <div class="text-xs text-neutral-500 mt-1">Дэмжигчид</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="py-24 bg-[#030303]">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-14">
+          <span
+            class="text-xs font-mono tracking-widest uppercase text-blue-400/60 block mb-4"
+            >Сэтгэгдэл</span
+          >
+          <h2 class="text-3xl md:text-4xl font-bold tracking-tight">
+            Дэмжигчдийн сэтгэгдэл
+          </h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div
+            class="card-h border border-white/5 rounded-2xl p-8 bg-neutral-900/30"
+          >
+            <div class="flex gap-1 mb-4">
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-yellow-500 fill-yellow-500"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-yellow-500 fill-yellow-500"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-yellow-500 fill-yellow-500"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-yellow-500 fill-yellow-500"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-yellow-500 fill-yellow-500"
+              ></i>
+            </div>
+            <p class="text-sm text-neutral-300 leading-relaxed mb-6">
+              "Жерси маш(site) сайн! Материал нь зөөлрөөгүй, хэв нь хадгалагдаж
+              байна. Zitic-ын нэртэй жерси өмсчMajor-ын цаана дэмжлэг үзүүлэв
+              😎"
+            </p>
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-full bg-blue-500/10 flex items-center justify-center text-sm font-bold text-blue-400"
+              >
+                Т
+              </div>
+              <div>
+                <div class="text-sm font-medium">Тэмүүлэн</div>
+                <div class="text-xs text-neutral-500">Улаанбаатар</div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="card-h border border-white/5 rounded-2xl p-8 bg-neutral-900/30"
+          >
+            <div class="flex gap-1 mb-4">
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-yellow-500 fill-yellow-500"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-yellow-500 fill-yellow-500"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-yellow-500 fill-yellow-500"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-yellow-500 fill-yellow-500"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-yellow-500 fill-yellow-500"
+              ></i>
+            </div>
+            <p class="text-sm text-neutral-300 leading-relaxed mb-6">
+              "Худи нь маш бүрэн сайхан, logo-нь нарийвчлалтай. Гадаадын найзууд
+              маань ч их таалагдсан. 2 ширхэг нэмж захиаллаа!"
+            </p>
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-full bg-red-500/10 flex items-center justify-center text-sm font-bold text-red-400"
+              >
+                У
+              </div>
+              <div>
+                <div class="text-sm font-medium">Уранчимэг</div>
+                <div class="text-xs text-neutral-500">Дархан</div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="card-h border border-white/5 rounded-2xl p-8 bg-neutral-900/30"
+          >
+            <div class="flex gap-1 mb-4">
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-yellow-500 fill-yellow-500"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-yellow-500 fill-yellow-500"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-yellow-500 fill-yellow-500"
+              ></i>
+              <i
+                data-lucide="star"
+                class="w-4 h-4 text-yellow-500 fill-yellow-500"
+              ></i>
+              <i data-lucide="star" class="w-4 h-4 text-neutral-600"></i>
+            </div>
+            <p class="text-sm text-neutral-300 leading-relaxed mb-6">
+              "Mousepad маш зөөлрөөгүй, glide site гайхалтай. Хүргэлт нь 1
+              хоногт ирсэн. Мэргэжлийн түвшний гар тоног төхөөрөмж."
+            </p>
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-full bg-green-500/10 flex items-center justify-center text-sm font-bold text-green-400"
+              >
+                Б
+              </div>
+              <div>
+                <div class="text-sm font-medium">Билгүүн</div>
+                <div class="text-xs text-neutral-500">Эрдэнэт</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="contact" class="py-24 relative overflow-hidden">
+      <div
+        class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-blue-600 rounded-full blur-[150px] opacity-[0.05]"
+      ></div>
+      <div class="max-w-3xl mx-auto px-6 relative text-center">
+        <div
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-mono tracking-widest uppercase text-blue-400 mb-8"
+        >
+          <span
+            class="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"
+          ></span>
+          Limited Edition
+        </div>
+        <h2 class="text-3xl md:text-5xl font-black tracking-tighter mb-6">
+          PGL Major 2025<br /><span class="text-blue-400">Special Edition</span>
+        </h2>
+        <p class="text-neutral-400 leading-relaxed mb-10 max-w-lg mx-auto">
+          PGL Major-д зориулсан хязгаарлагдмал тооны жерси. Зөвхөн 200 ширхэг л
+          бэлтгэсэн. Хоосорохоос өмнө захиална уу!
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 mb-16">
+          <a
+            href="#shop"
+            class="btn-blue inline-flex items-center gap-2 text-white px-10 py-4 rounded-full font-semibold text-sm"
+          >
+            <i data-lucide="zap" class="w-4 h-4"></i>
+            Захиалах
+          </a>
+          <button
+            onclick="document.getElementById('nl-input').focus()"
+            class="inline-flex items-center gap-2 px-10 py-4 rounded-full border border-white/10 text-sm font-medium hover:border-blue-500/30 transition-all"
+          >
+            Мэдэгдэл авах
+          </button>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="max-w-md mx-auto">
+          <p class="text-xs text-neutral-500 mb-3">
+            Шинэ мерч гарах үед мэдэгдэл авах
+          </p>
+          <form id="nl-form" class="flex gap-2">
+            <input
+              id="nl-input"
+              type="email"
+              placeholder="email@example.com"
+              required
+              class="flex-1 bg-neutral-900 border border-white/10 rounded-full px-5 py-3 text-sm text-white placeholder:text-neutral-600 focus:outline-none focus:border-blue-500/50 transition-colors"
+            />
+            <button
+              type="submit"
+              class="btn-blue text-white px-6 py-3 rounded-full text-sm font-medium"
+            >
+              <i data-lucide="bell" class="w-4 h-4"></i>
+            </button>
+          </form>
+          <div id="nl-ok" class="hidden mt-4">
+            <div class="inline-flex items-center gap-2 text-sm text-green-400">
+              <i data-lucide="check-circle" class="w-4 h-4"></i>
+              Амжилттай бүртгэгдлээ!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-16 bg-[#030303]">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-4 gap-12 mb-12">
+          <div>
+            <span class="text-lg font-bold flex items-center gap-2 mb-4">
+              <span class="text-blue-400">◆</span> MONGOLZ SHOP
+            </span>
+            <p class="text-sm text-neutral-500 leading-relaxed mb-6">
+              MONGOLZ CS2 багийн албан ёсны мерч дэлгүүр. 100% оригинал, 100%
+              mgl.
+            </p>
+            <div class="flex gap-3">
+              <a
+                href="#"
+                class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-blue-500/10 hover:text-blue-400 transition-all text-neutral-400"
+              >
+                <i data-lucide="twitter" class="w-4 h-4"></i>
+              </a>
+              <a
+                href="#"
+                class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-blue-500/10 hover:text-blue-400 transition-all text-neutral-400"
+              >
+                <i data-lucide="instagram" class="w-4 h-4"></i>
+              </a>
+              <a
+                href="#"
+                class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-red-500/10 hover:text-red-400 transition-all text-neutral-400"
+              >
+                <i data-lucide="youtube" class="w-4 h-4"></i>
+              </a>
+              <a
+                href="#"
+                class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center hover:bg-purple-500/10 hover:text-purple-400 transition-all text-neutral-400"
+              >
+                <i data-lucide="twitch" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+          <div>
+            <h4 class="text-sm font-semibold mb-4">Мерч</h4>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#"
+                  class="text-sm text-neutral-500 hover:text-white transition-colors"
+                  >Жерси</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-sm text-neutral-500 hover:text-white transition-colors"
+                  >Худи</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-sm text-neutral-500 hover:text-white transition-colors"
+                  >Кэп & Малгай</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-sm text-neutral-500 hover:text-white transition-colors"
+                  >Mousepad</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-sm text-neutral-500 hover:text-white transition-colors"
+                  >Accessor</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-sm font-semibold mb-4">Мэдээлэл</h4>
+            <ul class="space-y-3">
+              <li>
+                <a
+                  href="#"
+                  class="text-sm text-neutral-500 hover:text-white transition-colors"
+                  >Хэмжээний хүснэгт</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-sm text-neutral-500 hover:text-white transition-colors"
+                  >Хүргэлтийн нөхцөл</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-sm text-neutral-500 hover:text-white transition-colors"
+                  >Буцаах бодлого</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="text-sm text-neutral-500 hover:text-white transition-colors"
+                  >FAQ</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="text-sm font-semibold mb-4">Холбоо</h4>
+            <ul class="space-y-3">
+              <li class="flex items-center gap-2 text-sm text-neutral-500">
+                <i
+                  data-lucide="map-pin"
+                  class="w-4 h-4 text-blue-400/50 flex-shrink-0"
+                ></i>
+                УБ, БЗД, 1-р хороо
+              </li>
+              <li class="flex items-center gap-2 text-sm text-neutral-500">
+                <i
+                  data-lucide="phone"
+                  class="w-4 h-4 text-blue-400/50 flex-shrink-0"
+                ></i>
+                +976 7600-0099
+              </li>
+              <li class="flex items-center gap-2 text-sm text-neutral-500">
+                <i
+                  data-lucide="mail"
+                  class="w-4 h-4 text-blue-400/50 flex-shrink-0"
+                ></i>
+                shop@mongolz.gg
+              </li>
+              <li class="flex items-center gap-2 text-sm text-neutral-500">
+                <i
+                  data-lucide="message-circle"
+                  class="w-4 h-4 text-blue-400/50 flex-shrink-0"
+                ></i>
+                Telegram: @mongolzshop
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4"
+        >
+          <p class="text-xs text-neutral-600">
+            © 2025 MONGOLZ SHOP. Бүх эрх хуулиар хамгаалагдсан.
+          </p>
+          <div class="flex items-center gap-3 text-xs text-neutral-600">
+            <span class="flex items-center gap-1"
+              ><i data-lucide="credit-card" class="w-3 h-3"></i> QPay</span
+            >
+            <span>•</span>
+            <span class="flex items-center gap-1"
+              ><i data-lucide="smartphone" class="w-3 h-3"></i> SocialPay</span
+            >
+            <span>•</span>
+            <span class="flex items-center gap-1"
+              ><i data-lucide="wallet" class="w-3 h-3"></i> QR-Pay</span
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const P = [
+        {
+          id: 7,
+          name: "MONGOLZ Snapback Cap",
+          cat: "cap",
+          price: 49000,
+          badge: "",
+          bc: "",
+          sizes: ["One Size"],
+          img: "j.jpg",
+          sub: "Snapback кэп",
+          desc: "Black snapback cap. 3D embroidered MONGOLZ logo. Adjustable strap, curved brim.",
+        },
+        {
+          id: 8,
+          name: "MONGOLZ Bucket Hat",
+          cat: "cap",
+          price: 39000,
+          badge: "New",
+          bc: "bg-green-600",
+          sizes: ["S/M", "L/XL"],
+          img: "nigga.jpg",
+          sub: "Bucket hat",
+          desc: "Reversible bucket hat. Нэг талыг хар, нөгөө талыг цэнхэр. Summer tournament-д тохиромжтой.",
+        },
+        {
+          id: 9,
+          name: "MONGOLZ XL Mousepad",
+          cat: "gear",
+          price: 69000,
+          badge: "Popular",
+          bc: "bg-purple-600",
+          sizes: ["One Size"],
+          img: "dg.jpg",
+          sub: "900x400mm mousepad",
+          desc: "900x400mm XL gaming mousepad. Stitched edges, rubber base. MONGOLZ branding. Speed surface.",
+        },
+        {
+          id: 10,
+          name: "MONGOLZ Wristband Set",
+          cat: "gear",
+          price: 29000,
+          badge: "",
+          bc: "",
+          sizes: ["One Size"],
+          img: "set.jpg",
+          sub: "3 ширхэг wristband",
+          desc: "MONGOLZ 3 өнгөт wristband set. Blue, Red, Black. Sweat-wicking fabric. Tournament дээр өмсөх.",
+        },
+        {
+          id: 11,
+          name: "Fierce IGL Hoodie",
+          cat: "player",
+          price: 199000,
+          badge: "Limited",
+          bc: "bg-purple-600",
+          sizes: ["M", "L", "XL"],
+          img: "hoood.jpg",
+          sub: "Fierce-ын IGL hoodie",
+          desc: "Fierce-ын нэрэмжит hoodie. IGL callout бичгүүдтэй. Хязгаарлагдмал тоо, зөвхөн 100 ширхэг.",
+        },
+        {
+          id: 12,
+          name: "MONGOLZ Neck Gaiter",
+          cat: "gear",
+          price: 25000,
+          badge: "",
+          bc: "",
+          sizes: ["One Size"],
+          img: "hh.jpg",
+          sub: "Neck gaiter / mask",
+          desc: "М Kemp-ээс хамгаалах neck gaiter. MONGOLZ logo-той. Breathable fabric, moisture-wicking.",
+        },
+      ];
+
+      let cart = [],
+        curProd = null;
+
+      function renderP(f = "all") {
+        const g = document.getElementById("prod-grid");
+        const fl = f === "all" ? P : P.filter((p) => p.cat === f);
+        g.innerHTML = fl
+          .map(
+            (p, i) => `
+                <div class="pcard card-h border border-white/5 rounded-2xl overflow-hidden bg-neutral-900/30 anim d${Math.min(i + 1, 8)}" data-cat="${p.cat}">
+                    <div class="relative overflow-hidden aspect-[4/5] cursor-pointer group" onclick="openP(${p.id})">
+                        <img src="${p.img}" alt="${p.name}" class="pimg w-full h-full object-cover opacity-75 group-hover:opacity-90 transition-opacity">
+                        ${p.badge ? `<span class="absolute top-4 left-4 ${p.bc} text-white text-[10px] font-bold px-3 py-1 rounded-full">${p.badge}</span>` : ""}
+                        <button onclick="event.stopPropagation();wishT(${p.id},this)" class="wish-btn absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center hover:bg-black/70 transition-all opacity-0 group-hover:opacity-100">
+                            <i data-lucide="heart" class="w-4 h-4"></i>
+                        </button>
+                        <div class="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-neutral-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-[10px] font-mono tracking-widest uppercase text-blue-400/50 block mb-1">${p.sub}</span>
+                        <h3 class="text-sm font-semibold mb-2 cursor-pointer hover:text-blue-400 transition-colors" onclick="openP(${p.id})">${p.name}</h3>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-bold text-blue-400">${fmtP(p.price)}</span>
+                            <button onclick="addC(${p.id})" class="w-9 h-9 rounded-full bg-blue-500/10 flex items-center justify-center hover:bg-blue-500/20 transition-colors" title="Сагсанд нэмэх">
+                                <i data-lucide="plus" class="w-4 h-4 text-blue-400"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `,
+          )
+          .join("");
+        lucide.createIcons();
+      }
+
+      function fmtP(p) {
+        return p.toLocaleString("mn-MN") + "₮";
+      }
+
+      function filterProd(c) {
+        curF = c;
+        document.querySelectorAll(".fbtn").forEach((b) => {
+          b.classList.remove("active");
+          b.classList.add("text-neutral-400");
+        });
+        if (event && event.target) {
+          event.target.classList.add("active");
+          event.target.classList.remove("text-neutral-400");
+        }
+        renderP(c);
+        document
+          .getElementById("shop")
+          .scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      // Cart
+      function addC(id) {
+        const p = P.find((x) => x.id === id);
+        const ex = cart.find((c) => c.id === id);
+        if (ex) ex.qty++;
+        else cart.push({ ...p, qty: 1 });
+        updCart();
+        showT(`${p.name} сагсанд нэмэгдлээ`);
+      }
+      function remC(id) {
+        cart = cart.filter((c) => c.id !== id);
+        updCart();
+      }
+      function updCart() {
+        const cnt = cart.reduce((s, c) => s + c.qty, 0),
+          tot = cart.reduce((s, c) => s + c.price * c.qty, 0);
+        const ce = document.getElementById("cart-cnt");
+        ce.textContent = cnt;
+        ce.style.display = cnt > 0 ? "flex" : "none";
+        const ie = document.getElementById("cart-items"),
+          fe = document.getElementById("cart-foot");
+        if (!cart.length) {
+          ie.innerHTML =
+            '<div class="text-center py-10 text-neutral-500"><i data-lucide="shopping-bag" class="w-14 h-14 mx-auto mb-3 opacity-20"></i><p class="text-sm">Сагс хоосон байна</p></div>';
+          fe.classList.add("hidden");
+        } else {
+          ie.innerHTML = cart
+            .map(
+              (c) => `
+                    <div class="flex gap-4 items-center p-3 rounded-xl bg-white/5">
+                        <img src="${c.img}" alt="${c.name}" class="w-14 h-14 rounded-lg object-cover opacity-80">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-sm font-medium truncate">${c.name}</h4>
+                            <p class="text-xs text-neutral-500 mt-0.5">${c.qty}ш × ${fmtP(c.price)}</p>
+                        </div>
+                        <div class="text-right flex-shrink-0">
+                            <span class="text-sm font-bold text-blue-400">${fmtP(c.price * c.qty)}</span>
+                            <button onclick="remC(${c.id})" class="block mt-1 text-xs text-neutral-600 hover:text-red-400 transition-colors">Хасах</button>
+                        </div>
+                    </div>
+                `,
+            )
+            .join("");
+          fe.classList.remove("hidden");
+          document.getElementById("cart-sub").textContent = fmtP(tot);
+          document.getElementById("cart-tot").textContent = fmtP(tot);
+        }
+        lucide.createIcons();
+      }
+      function togCart() {
+        document.getElementById("cart-m").classList.toggle("act");
+      }
+
+      // Product Modal
+      function openP(id) {
+        const p = P.find((x) => x.id === id);
+        curProd = p;
+        document.getElementById("m-img").src = p.img;
+        document.getElementById("m-title").textContent = p.name;
+        document.getElementById("m-sub").textContent = p.sub;
+        document.getElementById("m-price").textContent = fmtP(p.price);
+        document.getElementById("m-desc").textContent = p.desc;
+        document.getElementById("m-badge").textContent = p.cat.toUpperCase();
+        document.getElementById("m-sizes").innerHTML = p.sizes
+          .map(
+            (s, i) => `
+                <button class="sz-btn px-4 py-2 rounded-lg border border-white/10 text-xs font-medium hover:border-blue-500/30 ${i === 1 ? "sel" : ""}" onclick="selSz(this)">${s}</button>
+            `,
+          )
+          .join("");
+        document.getElementById("prod-m").classList.add("act");
+        lucide.createIcons();
+      }
+      function togProd() {
+        document.getElementById("prod-m").classList.remove("act");
+      }
+      function selSz(b) {
+        document
+          .querySelectorAll(".sz-btn")
+          .forEach((x) => x.classList.remove("sel"));
+        b.classList.add("sel");
+      }
+      function addFromModal() {
+        if (curProd) {
+          addC(curProd.id);
+          togProd();
+        }
+      }
+      function wishModal() {
+        const b = document.getElementById("m-wish");
+        b.classList.toggle("liked");
+        showT(
+          b.classList.contains("liked")
+            ? "Дуртай жагсаалтад нэмэгдлээ"
+            : "Дуртайгаас хасагдлаа",
+        );
+        lucide.createIcons();
+      }
+
+      // Wishlist toggle
+      function wishT(id, btn) {
+        btn.classList.toggle("liked");
+        showT(
+          btn.classList.contains("liked")
+            ? "Дуртай жагсаалтад нэмэгдлээ"
+            : "Дуртайгаас хасагдлаа",
+        );
+        lucide.createIcons();
+      }
+
+      // Toast
+      function showT(msg) {
+        const t = document.getElementById("toast");
+        document.getElementById("toast-msg").textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2500);
+      }
+
+      // Mobile
+      function togMob() {
+        const m = document.getElementById("mob-menu");
+        m.classList.toggle("translate-x-full");
+        m.classList.toggle("translate-x-0");
+      }
+
+      // Newsletter
+      document
+        .getElementById("nl-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          this.classList.add("hidden");
+          document.getElementById("nl-ok").classList.remove("hidden");
+          lucide.createIcons();
+        });
+
+      // Close on backdrop
+      document.getElementById("cart-m").addEventListener("click", function (e) {
+        if (e.target === this) togCart();
+      });
+      document.getElementById("prod-m").addEventListener("click", function (e) {
+        if (e.target === this) togProd();
+      });
+
+      // Scroll observer
+      const obs = new IntersectionObserver(
+        (es) => {
+          es.forEach((e) => {
+            if (e.isIntersecting) e.target.style.animationPlayState = "running";
+          });
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -50px 0px" },
+      );
+
+      document.addEventListener("DOMContentLoaded", () => {
+        renderP();
+        lucide.createIcons();
+        document.querySelectorAll(".anim").forEach((el) => {
+          el.style.animationPlayState = "paused";
+          obs.observe(el);
+        });
+        document
+          .querySelectorAll("section:first-of-type .anim")
+          .forEach((el) => {
+            el.style.animationPlayState = "running";
+          });
+      });
+    </script>
+  </body>
+</html>
